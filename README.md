@@ -1,4 +1,4 @@
-# sensi-agent
+# sensi
 
 Watches [Sensi](https://sensi.copeland.com/en-us) smart thermostats and sends a notification when
 something changes:
@@ -80,9 +80,9 @@ gas bills. Gas billing and the weekly heating report live there now.
 
 Every push to `main` runs the tests. The deploy job then sends the build context and a rendered
 `agent.env` to the Docker host, where the root-owned `agent-deploy` (from a host prepared with
-`deploy/docker-host.sh` in the dockerfile-agent repository) builds the image and replaces the
+`deploy/docker-host.sh` in the dockerfile repository) builds the image and replaces the
 container, and rolls back if the new one doesn't stay up. Saved state and tokens are in the
-`sensi-agent-data` volume.
+`sensi-data` volume.
 
 To try it without deploying:
 
@@ -90,7 +90,7 @@ To try it without deploying:
 pip install -r requirements.txt
 cp .env.example .env    # fill in the three SENSI_ values; add STATE_PATH and TOKENS_PATH under ./data
 set -a; . ./.env; set +a
-python -m sensi_agent
+python -m sensi
 ```
 
 Then move a thermostat's set temperature by a degree: the change appears in the log.

@@ -6,14 +6,14 @@ import threading
 import pytest
 import requests
 
-from sensi_agent import sensi
-from sensi_agent.__main__ import Agent, bus_tools
-from sensi_agent.bus import Runtime
-from sensi_agent.config import Config
-from sensi_agent.notify import Notifier
-from sensi_agent.sensi import AuthRejected, Tokens
-from sensi_agent.state import State
-from sensi_agent.watch import Watcher, action
+from sensi import sensi
+from sensi.__main__ import Agent, bus_tools
+from sensi.bus import Runtime
+from sensi.config import Config
+from sensi.notify import Notifier
+from sensi.sensi import AuthRejected, Tokens
+from sensi.state import State
+from sensi.watch import Watcher, action
 
 # A state event as Sensi sends it; the name and id are placeholders.
 IDLE_HEAT = {"status": "online", "display_temp": 68.5, "display_scale": "f", "humidity": 40, "operating_mode": "heat",
@@ -219,7 +219,7 @@ def test_problem_reported_once_then_cleared(state, watcher):
 
 
 def test_undelivered_problem_is_not_recorded(state):
-    from sensi_agent.findings import Finding
+    from sensi.findings import Finding
     n = notifier(state, ok=False)
     assert n.problems([Finding("x", "broken")]) is False
     assert state["notified"] == {}

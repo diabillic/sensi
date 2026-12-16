@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: deploy-sensi-agent
+  group: deploy-sensi
   cancel-in-progress: false
 
 jobs:
@@ -30,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Build the image
-        run: docker build --pull --build-arg PATCHED_AT="$(date -u +%s)" --build-arg REVISION="$GITHUB_SHA" -t sensi-agent:ci .
+        run: docker build --pull --build-arg PATCHED_AT="$(date -u +%s)" --build-arg REVISION="$GITHUB_SHA" -t sensi:ci .
 
   # Deploys only from main, never for pull requests, and only once AGENT_HOST is configured
   # (see README: Secrets and variables), so a fresh clone doesn't queue jobs for a missing runner.
@@ -40,7 +40,7 @@ jobs:
     runs-on: [self-hosted, proxmox]
     env:
       AGENT_HOST: ${{ vars.AGENT_HOST }}
-      AGENT_NAME: sensi-agent
+      AGENT_NAME: sensi
       DEPLOY_TARGET: ${{ vars.DEPLOY_TARGET || 'lxc' }}
       BUS_HOST_PORT: ${{ vars.BUS_HOST_PORT }}
     steps:
@@ -70,7 +70,7 @@ jobs:
           [ -n "$SENSI_CLIENT_ID" ] && [ -n "$SENSI_CLIENT_SECRET" ] && [ -n "$SENSI_REFRESH_TOKEN" ] \
             || { echo "::error::secrets SENSI_CLIENT_ID, SENSI_CLIENT_SECRET and SENSI_REFRESH_TOKEN are required"; exit 1; }
           mkdir -p stage/context
-          cp -r sensi_agent requirements.txt Dockerfile .dockerignore stage/context/
+          cp -r sensi requirements.txt Dockerfile .dockerignore stage/context/
           (umask 077; : > stage/agent.env)
           for v in ALERT_RELAY_URL ALERT_TOKEN NOTIFY_EVENTS OFFLINE_GRACE_MINUTES RENOTIFY_HOURS RESYNC_SECONDS HISTORY_SIZE AGENT_BUS_PORT \
                    BOT_ALERT_URL GAS_REPORT_DAY GAS_REPORT_HOUR AGENT_BUS_TOKEN SENSI_CLIENT_ID SENSI_CLIENT_SECRET SENSI_REFRESH_TOKEN NOTIFY_URLS \

@@ -2,11 +2,11 @@ from datetime import datetime
 
 import pytest
 
-from sensi_agent.__main__ import bus_tools
-from sensi_agent.bus import Runtime
-from sensi_agent.runtime import RunTime
-from sensi_agent.state import State
-from sensi_agent.watch import Watcher
+from sensi.__main__ import bus_tools
+from sensi.bus import Runtime
+from sensi.runtime import RunTime
+from sensi.state import State
+from sensi.watch import Watcher
 
 
 def ts(text: str) -> float:
@@ -106,8 +106,8 @@ def test_runtime_tool_and_no_gas_tool(state, rt):
 def test_national_grid_is_gone(monkeypatch):
     import importlib.util
 
-    from sensi_agent.config import Config
-    assert importlib.util.find_spec("sensi_agent.gas") is None
+    from sensi.config import Config
+    assert importlib.util.find_spec("sensi.gas") is None
     for key in ("SENSI_CLIENT_ID", "SENSI_CLIENT_SECRET", "SENSI_REFRESH_TOKEN"):
         monkeypatch.setenv(key, "x")
     monkeypatch.setenv("NATIONALGRID_USERNAME", "u")  # left over in an old env: ignored, not an error

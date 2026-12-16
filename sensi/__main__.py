@@ -1,4 +1,4 @@
-"""Entry point: python -m sensi_agent"""
+"""Entry point: python -m sensi"""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from .sensi import AuthRejected, Feed, Tokens
 from .state import State
 from .watch import Watcher
 
-log = logging.getLogger("sensi_agent")
+log = logging.getLogger("sensi")
 
 TICK = 5  # seconds between looks at the feed
 MAX_BACKOFF = 300
@@ -148,7 +148,7 @@ def main() -> None:
     if cfg.bus_token and cfg.bus_port:
         # No destructive tools, so no approval channel is needed.
         serve_mcp("0.0.0.0", cfg.bus_port, cfg.bus_token, bus_tools(runtime, watcher, state, run_time),
-                  "sensi-agent", Approvals("sensi", [], mode="client"))
+                  "sensi", Approvals("sensi", [], mode="client"))
         health.endpoint("agent bus", f"http://127.0.0.1:{cfg.bus_port}/health")
     log.info("Starting: events=%s resync=%ss grace=%smin bus=%s", ",".join(cfg.events), cfg.resync_seconds,
              cfg.offline_grace_minutes, bool(cfg.bus_token))

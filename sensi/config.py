@@ -33,8 +33,8 @@ class Config:
     offline_grace_minutes: int = 15  # a thermostat or the cloud must be gone this long before it's reported
     history_size: int = 500  # changes kept for the assistant
 
-    state_path: str = "/var/lib/sensi-agent/state.json"
-    tokens_path: str = "/var/lib/sensi-agent/tokens.json"
+    state_path: str = "/var/lib/sensi/state.json"
+    tokens_path: str = "/var/lib/sensi/tokens.json"
     notify_urls: list[str] = field(default_factory=list)
     renotify_hours: int = 24
 
@@ -62,8 +62,8 @@ class Config:
             resync_seconds=max(30, _int("RESYNC_SECONDS", 60)),
             offline_grace_minutes=max(0, _int("OFFLINE_GRACE_MINUTES", 15)),
             history_size=max(1, _int("HISTORY_SIZE", 500)),
-            state_path=os.environ.get("STATE_PATH", "").strip() or "/var/lib/sensi-agent/state.json",
-            tokens_path=os.environ.get("TOKENS_PATH", "").strip() or "/var/lib/sensi-agent/tokens.json",
+            state_path=os.environ.get("STATE_PATH", "").strip() or "/var/lib/sensi/state.json",
+            tokens_path=os.environ.get("TOKENS_PATH", "").strip() or "/var/lib/sensi/tokens.json",
             notify_urls=_list("NOTIFY_URLS"),
             renotify_hours=_int("RENOTIFY_HOURS", 24),
             bus_token=os.environ.get("AGENT_BUS_TOKEN", "").strip(),
